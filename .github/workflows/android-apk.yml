@@ -19,7 +19,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Instalar herramientas Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
       - name: SDK Android
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Pruebas y compilación
