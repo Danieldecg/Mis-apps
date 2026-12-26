@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'es.danieldecg.gallerycleaner'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'es.danieldecg.gallerycleaner'
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName '1.0-beta'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:face-detection:16.1.7'
+    implementation 'com.google.mlkit:image-labeling:17.0.9'
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+    testImplementation 'junit:junit:4.13.2'
+}
