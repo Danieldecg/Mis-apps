@@ -1,0 +1,1025 @@
+# PROYECTO: Smart Gallery Cleaner
+
+## 1. Objetivo del proyecto
+
+Desarrolla una aplicación nativa para Android, funcional, ligera,
+privada y completamente operativa sin conexión a Internet, cuya
+finalidad sea identificar imágenes de trabajo, capturas de pantalla,
+documentos y contenido textual almacenado en el teléfono, permitiendo
+su eliminación masiva supervisada y protegiendo las fotografías
+personales.
+
+El usuario utiliza habitualmente su teléfono para trabajar y acumula
+miles de imágenes procedentes de WhatsApp, Telegram, descargas,
+capturas de pantalla y otras aplicaciones.
+
+Entre estas imágenes se encuentran:
+
+- Capturas de formularios.
+- Capturas de conversaciones.
+- Documentos fotografiados.
+- Capturas de páginas web.
+- Correos electrónicos.
+- Hojas de cálculo.
+- Pantallazos de aplicaciones.
+- Justificantes.
+- Imágenes reenviadas.
+- Imágenes duplicadas.
+- Fotografías personales mezcladas con las anteriores.
+
+El objetivo es minimizar el tiempo necesario para revisar imágenes
+y liberar almacenamiento, reduciendo al máximo el riesgo de eliminar
+fotografías personales o información importante.
+
+La prioridad absoluta será la seguridad de las fotografías personales,
+incluso cuando esto implique dejar imágenes de trabajo sin detectar.
+
+## 2. Requisitos fundamentales
+
+- Aplicación nativa Android.
+- Distribución mediante APK instalable directamente.
+- Android 11 o superior, salvo incompatibilidad técnica justificada.
+- Interfaz completamente en español.
+- Funcionamiento íntegramente local.
+- Sin conexión a Internet.
+- Sin servidores externos.
+- Sin cuentas de usuario.
+- Sin suscripciones.
+- Sin publicidad.
+- Sin telemetría.
+- Sin servicios de inteligencia artificial en la nube.
+- Sin necesidad de root.
+- Sin costes por procesamiento.
+- Compatible con grandes galerías de imágenes.
+- Optimizada para reducir consumo de batería y memoria.
+- Funcionamiento sencillo para usuarios sin conocimientos técnicos.
+- Sin eliminación automática de archivos.
+- Sin modificar las imágenes originales durante el análisis.
+
+No incluir el permiso INTERNET en el manifiesto final.
+
+Todos los modelos de reconocimiento necesarios deberán estar
+disponibles localmente desde la instalación.
+
+## 3. Tecnologías recomendadas
+
+Utilizar preferentemente:
+
+- Kotlin.
+- Android Studio.
+- Jetpack Compose.
+- Material Design 3.
+- Arquitectura MVVM.
+- Kotlin Coroutines y Flow.
+- Room para almacenamiento local.
+- DataStore para preferencias.
+- MediaStore para acceso a imágenes.
+- WorkManager cuando resulte apropiado.
+- Coil para visualización eficiente de miniaturas.
+- Google ML Kit Text Recognition con modelo integrado.
+- Google ML Kit Face Detection con modelo integrado.
+- ML Kit Image Labeling local o alternativa equivalente.
+- Hash perceptual para similitud visual.
+- SHA-256 y comparación de contenido para duplicados exactos.
+
+Seleccionar versiones estables y compatibles entre sí.
+
+Verificar que todas las dependencias seleccionadas permitan cumplir
+los requisitos de funcionamiento offline.
+
+Evitar dependencias innecesarias, arquitecturas excesivamente
+complejas y modelos de inteligencia artificial demasiado pesados.
+
+## 4. Acceso a las imágenes
+
+La aplicación deberá localizar las imágenes accesibles mediante
+las API oficiales de Android, independientemente de su carpeta
+de procedencia.
+
+Contemplar especialmente:
+
+- DCIM/Camera.
+- Pictures.
+- Screenshots.
+- Download.
+- WhatsApp Images.
+- WhatsApp Images/Sent.
+- Telegram.
+- Messenger.
+- Otras carpetas multimedia accesibles.
+
+Implementar correctamente los permisos correspondientes a cada
+versión de Android, incluido el acceso parcial a fotografías.
+
+Permitir seleccionar y excluir carpetas.
+
+Permitir, cuando sea viable, seleccionar carpetas adicionales mediante
+el selector de archivos del sistema.
+
+No intentar eludir las restricciones de almacenamiento de Android
+ni acceder a directorios privados de otras aplicaciones.
+
+Informar claramente cuando determinadas imágenes o carpetas no sean
+accesibles.
+
+Mostrar para cada carpeta:
+
+- Nombre.
+- Número de imágenes.
+- Espacio ocupado.
+- Estado de inclusión o exclusión.
+- Nivel de protección configurado.
+
+## 5. Motor de análisis inteligente
+
+Implementar un sistema de clasificación multifactorial.
+
+No clasificar una imagen exclusivamente por contener texto.
+
+Combinar reconocimiento de texto, análisis visual, metadatos,
+detección de personas y características estructurales.
+
+### 5.1. Reconocimiento de texto
+
+Detectar y analizar:
+
+- Cantidad de caracteres.
+- Número de palabras.
+- Número de líneas.
+- Número de bloques de texto.
+- Porcentaje de superficie ocupada por texto.
+- Distribución espacial del texto.
+- Alineación de párrafos.
+- Tamaño relativo del texto.
+- Presencia de tablas.
+- Presencia de campos de formulario.
+- Concentración de texto.
+- Patrones propios de documentos.
+- Correos electrónicos.
+- Fechas.
+- Cadenas numéricas.
+- Direcciones web.
+- Palabras clave relacionadas con el trabajo.
+
+Diferenciar, en la medida de lo posible, entre texto perteneciente
+a un documento y texto presente incidentalmente en una fotografía
+personal.
+
+Ejemplos de texto incidental:
+
+- Carteles de establecimientos.
+- Matrículas.
+- Camisetas.
+- Señales de tráfico.
+- Publicidad de fondo.
+- Monumentos.
+- Etiquetas de productos.
+
+Evitar almacenar indefinidamente el texto completo reconocido.
+Guardar preferentemente métricas y características derivadas.
+
+### 5.2. Detección de capturas de pantalla
+
+Utilizar una combinación de indicadores:
+
+- Carpeta de origen.
+- Nombre del archivo.
+- Relación de aspecto.
+- Resolución.
+- Barras de estado.
+- Barras de navegación.
+- Iconos de aplicaciones.
+- Elementos gráficos de interfaz.
+- Fondos uniformes.
+- Distribución geométrica.
+- Botones.
+- Menús.
+- Burbujas de conversación.
+- Campos de entrada.
+- Formularios.
+
+La ubicación en una carpeta de capturas no debe ser suficiente
+para determinar que una imagen es prescindible.
+
+### 5.3. Protección de fotografías personales
+
+Detectar indicios de:
+
+- Rostros humanos.
+- Personas.
+- Selfies.
+- Grupos de personas.
+- Niños y adultos, sin necesidad de determinar su edad.
+- Mascotas.
+- Animales.
+- Paisajes.
+- Playas.
+- Montañas.
+- Viajes.
+- Escenas naturales.
+- Escenas familiares.
+- Fotografías realizadas con la cámara.
+- Fotografías incrustadas dentro de capturas de pantalla.
+
+Analizar cuando sea posible los metadatos EXIF:
+
+- Fabricante de cámara.
+- Modelo de dispositivo.
+- Fecha de captura.
+- Distancia focal.
+- Exposición.
+- Información propia de fotografías originales.
+
+La ausencia de metadatos EXIF nunca debe interpretarse como
+prueba de que una fotografía no es personal.
+
+Las fotografías reenviadas mediante aplicaciones de mensajería
+pueden haber perdido sus metadatos originales.
+
+Distinguir, cuando sea posible, entre un pequeño avatar de una
+conversación y una fotografía relevante de una persona.
+
+Cuando exista incertidumbre, enviar la imagen a revisión manual.
+
+No implementar identificación biométrica ni reconocimiento de
+la identidad de las personas. Únicamente detectar su presencia.
+
+### 5.4. Protección de documentos importantes
+
+Detectar indicios de contenido potencialmente importante:
+
+- Documentos de identidad.
+- Pasaportes.
+- Contratos.
+- Facturas.
+- Justificantes bancarios.
+- Billetes de transporte.
+- Reservas.
+- Códigos QR.
+- Entradas.
+- Recetas e informes médicos.
+- Certificados.
+- Documentos firmados.
+- Comprobantes de pago.
+
+Estas imágenes deberán enviarse a revisión manual aunque contengan
+gran cantidad de texto.
+
+No asumir que un documento es prescindible simplemente porque
+esté relacionado con el trabajo.
+
+## 6. Sistema de puntuación
+
+Implementar un motor de reglas configurable, independiente de
+la interfaz gráfica.
+
+Cada imagen recibirá una puntuación orientativa de contenido de
+trabajo.
+
+Utilizar inicialmente los siguientes valores, sujetos a calibración:
+
+- Texto abundante: +35.
+- Captura de pantalla claramente identificada: +25.
+- Estructura de formulario: +30.
+- Interfaz de mensajería: +25.
+- Fondo uniforme: +10.
+- Estructura de documento: +20.
+- Tabla o cuadrícula: +20.
+- Palabras clave de trabajo: +15.
+- Fotografía original de cámara: -30.
+- Escena natural: -50.
+- Persona relevante detectada: -80.
+- Fotografía incrustada: -60.
+- Animal o mascota: -50.
+
+Normalizar la puntuación final entre 0 y 100.
+
+Clasificación inicial:
+
+- De 80 a 100: candidata a eliminar.
+- De 30 a 79: necesita revisión.
+- De 0 a 29: conservar.
+
+Estos valores son heurísticos y no representan probabilidades
+estadísticas de acierto.
+
+Evitar contabilizar varias veces indicadores equivalentes.
+
+Las reglas de protección deberán tener prioridad absoluta sobre
+la puntuación.
+
+Una puntuación elevada nunca podrá anular una protección explícita.
+
+Si falla el análisis, no se puede leer una imagen o existe
+incertidumbre técnica, conservarla o enviarla a revisión.
+
+Mostrar al usuario una explicación comprensible de cada clasificación.
+
+Ejemplo:
+
+"Captura de pantalla con 186 palabras, estructura de formulario
+y sin personas detectadas."
+
+## 7. Categorías principales
+
+Clasificar las imágenes en las siguientes categorías.
+
+### A. Candidatas a eliminar
+
+Imágenes con indicios claros de ser contenido de trabajo y sin
+señales relevantes de protección.
+
+Permitir que aparezcan preseleccionadas.
+
+Nunca eliminarlas automáticamente.
+
+### B. Necesitan revisión
+
+Imágenes ambiguas o potencialmente importantes.
+
+No preseleccionarlas para eliminación.
+
+### C. Fotografías protegidas
+
+Fotografías personales detectadas o imágenes protegidas
+manualmente.
+
+Excluirlas de cualquier selección masiva de eliminación.
+
+### D. Duplicados exactos
+
+Archivos cuyo contenido sea idéntico.
+
+Garantizar que siempre permanezca al menos una copia.
+
+### E. Imágenes similares
+
+Agrupar fotografías o capturas visualmente parecidas que no
+sean idénticas.
+
+No preseleccionar su eliminación automáticamente.
+
+Gestionar correctamente las imágenes que pertenezcan a varias
+categorías para no duplicar el cálculo del espacio recuperable.
+
+## 8. Detección de duplicados
+
+Implementar un sistema eficiente de detección de duplicados:
+
+1. Agrupar archivos por tamaño.
+2. Calcular hashes únicamente cuando resulte necesario.
+3. Verificar coincidencias mediante comparación de contenido.
+4. Agrupar archivos idénticos.
+5. Proponer qué copia conservar.
+6. Garantizar que permanece al menos una copia accesible.
+
+Priorizar la conservación de archivos:
+
+- Protegidos manualmente.
+- Marcados como favoritos.
+- Ubicados en carpetas personales.
+- Ubicados en la carpeta original de cámara.
+
+Advertir cuando eliminar una copia pueda afectar a su disponibilidad
+en una aplicación de mensajería.
+
+Diferenciar claramente duplicados exactos de imágenes similares.
+
+## 9. Agrupación visual inteligente
+
+Implementar una función que permita agrupar imágenes con estructuras
+visuales similares aunque su contenido textual cambie.
+
+Ejemplos:
+
+- Capturas del mismo formulario.
+- Pantallazos de una aplicación de trabajo.
+- Conversaciones de WhatsApp.
+- Capturas de una misma página web.
+- Documentos con una plantilla común.
+- Formularios cumplimentados con diferentes datos.
+
+Utilizar técnicas locales de similitud visual, análisis estructural,
+hash perceptual y distribución de bloques de texto.
+
+Evitar comparaciones exhaustivas entre todas las imágenes cuando
+la galería sea grande.
+
+Incorporar una función denominada:
+
+"Buscar imágenes similares a esta".
+
+El usuario podrá seleccionar una imagen de referencia y localizar
+otras imágenes visualmente similares.
+
+Esta función deberá permitir revisar los resultados en conjunto,
+seleccionarlos y enviarlos a la papelera.
+
+La similitud visual nunca debe anular las reglas de protección.
+
+## 10. Interfaz de usuario
+
+Diseñar una interfaz minimalista, moderna, intuitiva y adaptada
+al uso con una sola mano.
+
+Utilizar Material Design 3.
+
+Incluir modo claro y oscuro.
+
+Evitar elementos decorativos innecesarios, animaciones excesivas,
+menús complejos y pantallas redundantes.
+
+Diseñar cuatro secciones principales mediante navegación inferior:
+
+1. Inicio.
+2. Revisar.
+3. Protegidas.
+4. Ajustes.
+
+### 10.1. Pantalla de inicio
+
+Mostrar:
+
+- Número total de imágenes accesibles.
+- Espacio total ocupado.
+- Fecha del último análisis.
+- Número de imágenes pendientes de analizar.
+- Espacio potencialmente recuperable.
+- Número de imágenes candidatas a eliminar.
+- Número de imágenes que necesitan revisión.
+- Número de imágenes protegidas.
+- Número de duplicados.
+- Número de grupos similares.
+
+Incluir botones principales:
+
+- Analizar imágenes.
+- Analizar solamente imágenes nuevas.
+- Comenzar limpieza.
+- Gestionar carpetas.
+
+Durante el análisis mostrar:
+
+- Barra de progreso.
+- Imágenes procesadas.
+- Imágenes restantes.
+- Tiempo estimado cuando pueda calcularse.
+- Botón de pausa.
+- Botón de reanudación.
+- Botón de cancelación.
+
+No mostrar datos ficticios en la aplicación final.
+
+### 10.2. Pantalla de revisión masiva
+
+Esta es la pantalla más importante de la aplicación.
+
+Mostrar una cuadrícula eficiente de miniaturas que permita revisar
+muchas imágenes simultáneamente.
+
+Incluir:
+
+- Entre 2 y 8 columnas configurables.
+- Ajuste del tamaño mediante gesto de pellizco.
+- Desplazamiento fluido.
+- Selección múltiple.
+- Selección mediante arrastre.
+- Seleccionar todas.
+- Deseleccionar todas.
+- Invertir selección.
+- Agrupación por fecha.
+- Agrupación por carpeta.
+- Agrupación por contenido.
+- Agrupación por similitud.
+- Ordenación por tamaño.
+- Ordenación por antigüedad.
+- Ordenación por puntuación.
+
+Cada miniatura deberá mostrar claramente su estado de selección.
+
+No depender exclusivamente del color para indicar el estado.
+
+Acciones:
+
+- Pulsación corta: seleccionar o deseleccionar.
+- Pulsación prolongada: abrir vista ampliada.
+- Arrastrar: seleccionar varias imágenes.
+- Candado: proteger una imagen.
+- Menú contextual: buscar imágenes similares.
+
+Mantener una barra inferior fija con:
+
+- Cantidad de imágenes seleccionadas.
+- Espacio ocupado por la selección.
+- Botón de proteger.
+- Botón de enviar a la papelera.
+
+Las candidatas de alta confianza podrán aparecer preseleccionadas.
+
+Las imágenes dudosas y protegidas nunca deberán aparecer
+preseleccionadas.
+
+Las operaciones de selección masiva deberán respetar los filtros
+activos y las protecciones existentes.
+
+### 10.3. Vista ampliada
+
+Permitir visualizar una imagen a pantalla completa con:
+
+- Zoom mediante gestos.
+- Desplazamiento entre imágenes.
+- Nombre del archivo.
+- Carpeta.
+- Tamaño.
+- Fecha.
+- Resolución.
+- Puntuación.
+- Motivo de clasificación.
+- Cantidad de texto detectado.
+
+Incluir acciones directas:
+
+- Conservar.
+- Proteger.
+- Seleccionar para eliminar.
+- Buscar similares.
+
+Permitir opcionalmente una revisión rápida mediante gestos:
+
+- Deslizar hacia la derecha: conservar.
+- Deslizar hacia la izquierda: marcar para eliminar.
+- Deslizar hacia arriba: proteger.
+
+Los gestos nunca deberán ejecutar un borrado inmediato.
+
+Permitir deshacer la última decisión.
+
+### 10.4. Pantalla de protegidas
+
+Mostrar las imágenes excluidas de la limpieza.
+
+Diferenciar:
+
+- Protección manual.
+- Protección automática.
+- Protección por carpeta.
+- Protección por antigüedad.
+- Protección por contenido.
+- Favoritos.
+
+Permitir retirar manualmente las protecciones configurables
+mediante confirmación.
+
+Las protecciones manuales deben persistir entre sesiones,
+reinicios y nuevos análisis mientras se conserven los datos
+de la aplicación.
+
+## 11. Sistema de seguridad
+
+Implementar obligatoriamente las siguientes medidas.
+
+### 11.1. Protección temporal
+
+Permitir excluir imágenes recientes:
+
+- Últimos 7 días.
+- Últimos 15 días.
+- Últimos 30 días.
+- Últimos 90 días.
+- Periodo personalizado.
+- Sin restricción temporal.
+
+Valor predeterminado: 30 días.
+
+### 11.2. Protección por carpeta
+
+Configuración inicial recomendada:
+
+- DCIM/Camera: protección reforzada.
+- Screenshots: análisis normal.
+- WhatsApp Images: análisis conservador.
+- WhatsApp Sent: análisis normal.
+- Telegram: análisis conservador.
+- Download: análisis normal.
+- Favoritos: excluidos.
+- Carpetas seleccionadas por el usuario: excluidas.
+
+### 11.3. Confirmación previa
+
+Antes de solicitar la eliminación mostrar una pantalla resumen
+con:
+
+- Número total de imágenes.
+- Espacio potencialmente recuperable.
+- Carpetas afectadas.
+- Número de duplicados.
+- Número de imágenes protegidas excluidas.
+- Miniaturas de las imágenes seleccionadas.
+- Posibilidad de regresar a la revisión.
+
+Botones:
+
+- Cancelar.
+- Revisar selección.
+- Enviar a la papelera.
+
+### 11.4. Papelera recuperable
+
+Utilizar MediaStore.createTrashRequest() cuando esté disponible
+y sea compatible con los archivos seleccionados.
+
+Solicitar la confirmación correspondiente del sistema operativo.
+
+No implementar eliminación definitiva automática.
+
+No utilizar borrado directo como alternativa silenciosa si falla
+el envío a la papelera.
+
+Si un archivo no admite eliminación recuperable, informar al
+usuario y excluirlo de la operación ordinaria.
+
+Informar sobre el funcionamiento y periodo de conservación de
+la papelera cuando se conozca de forma fiable.
+
+Advertir que el espacio puede no liberarse completamente hasta
+el vaciado definitivo de la papelera.
+
+Advertir de los posibles efectos sobre servicios de sincronización
+y copias en la nube.
+
+La aplicación nunca debe vaciar automáticamente la papelera.
+
+### 11.5. Validación final
+
+Antes de ejecutar cualquier operación destructiva:
+
+- Comprobar que los archivos siguen existiendo.
+- Verificar que no han cambiado desde el análisis.
+- Revisar nuevamente las protecciones.
+- Excluir archivos cuyo estado sea incierto.
+- Garantizar que no se eliminan todas las copias de un duplicado.
+- Gestionar correctamente cancelaciones y errores parciales.
+- Mostrar únicamente como eliminados los archivos cuya operación
+  se haya confirmado.
+
+## 12. Niveles de sensibilidad
+
+Incluir tres modos de funcionamiento.
+
+### Conservador
+
+- Configuración predeterminada.
+- Solamente propone imágenes de trabajo muy evidentes.
+- Máxima protección de contenido personal.
+- Umbral inicial de selección: 90 puntos.
+
+### Equilibrado
+
+- Mayor capacidad de detección.
+- Umbral inicial de selección: 80 puntos.
+- Mantiene las protecciones fundamentales.
+
+### Agresivo
+
+- Mayor cantidad de imágenes propuestas.
+- Umbral inicial de selección: 65 puntos.
+- Advertencia visible sobre la necesidad de mayor revisión.
+
+Ningún nivel de sensibilidad podrá desactivar las protecciones
+manuales ni ejecutar eliminaciones automáticas.
+
+## 13. Personalización y aprendizaje local
+
+Permitir que la aplicación aproveche las decisiones del usuario.
+
+Incorporar progresivamente:
+
+- Recordar imágenes conservadas.
+- Recordar imágenes descartadas.
+- No volver a presentar imágenes ya revisadas sin motivo.
+- Proteger imágenes similares a una referencia.
+- Identificar plantillas habituales de trabajo.
+- Crear listas de palabras clave.
+- Crear reglas por carpeta.
+- Excluir determinados tipos de imágenes.
+- Restablecer el aprendizaje.
+
+Utilizar reglas y características locales antes de considerar
+el entrenamiento de modelos complejos.
+
+No enviar información fuera del dispositivo.
+
+No convertir automáticamente una decisión individual en una regla
+general de eliminación.
+
+## 14. Rendimiento y optimización
+
+Diseñar la aplicación para galerías de 10.000, 50.000 o más imágenes.
+
+Estas cantidades son objetivos de capacidad que deberán verificarse,
+no una garantía de rendimiento.
+
+Implementar un análisis por fases.
+
+### Fase 1. Inventario rápido
+
+- Localización de archivos.
+- Lectura de metadatos.
+- Clasificación por carpetas.
+- Identificación de archivos nuevos o modificados.
+- Detección preliminar de duplicados.
+
+### Fase 2. Análisis visual
+
+- Generación de imágenes reducidas.
+- Detección de personas y rostros.
+- Reconocimiento de texto.
+- Análisis estructural.
+- Identificación de escenas naturales.
+
+### Fase 3. Clasificación
+
+- Aplicación de reglas.
+- Cálculo de puntuaciones.
+- Aplicación de protecciones.
+- Agrupación de resultados.
+- Actualización de estadísticas.
+
+Requisitos técnicos:
+
+- No cargar todas las imágenes simultáneamente en memoria.
+- Utilizar decodificación con resolución adaptativa.
+- Realizar OCR a mayor resolución cuando sea necesario.
+- Limitar la concurrencia.
+- Evitar bloqueos de la interfaz.
+- Utilizar carga diferida de miniaturas.
+- Procesar imágenes por lotes.
+- Guardar resultados incrementalmente.
+- Poder reanudar análisis interrumpidos.
+- Evitar repetir análisis innecesarios.
+- Controlar el consumo de memoria.
+- Adaptarse a las restricciones de ejecución en segundo plano.
+- Permitir analizar solamente mientras el teléfono está cargando.
+- Gestionar archivos corruptos sin detener el análisis completo.
+
+Después del primer análisis, procesar únicamente imágenes nuevas,
+modificadas o afectadas por cambios relevantes del clasificador.
+
+## 15. Base de datos local
+
+Diseñar una base de datos Room que permita registrar:
+
+- Identificador multimedia.
+- URI.
+- Volumen de almacenamiento.
+- Nombre del archivo.
+- Carpeta.
+- Tamaño.
+- Fecha de creación cuando esté disponible.
+- Fecha de modificación.
+- Resolución.
+- Hash de contenido cuando proceda.
+- Hash perceptual.
+- Métricas de texto.
+- Presencia de caras.
+- Indicadores de contenido personal.
+- Indicadores de contenido de trabajo.
+- Puntuación.
+- Categoría.
+- Motivos de clasificación.
+- Estado de protección.
+- Estado de revisión.
+- Versión del clasificador.
+- Fecha del último análisis.
+- Grupo de similitud.
+- Estado de procesamiento.
+
+Gestionar correctamente archivos movidos, renombrados, modificados
+o eliminados externamente.
+
+No almacenar copias completas de las fotografías originales.
+
+Excluir la base de datos y los datos sensibles de las copias
+automáticas externas de la aplicación.
+
+Incluir una opción para borrar todos los datos de análisis sin
+eliminar ninguna fotografía.
+
+## 16. Modo simulación y calibración
+
+Incluir un modo simulación que permita utilizar todas las funciones
+de análisis y selección sin enviar ningún archivo a la papelera.
+
+Activarlo por defecto durante la primera prueba.
+
+Permitir comprobar manualmente los resultados y corregir
+clasificaciones.
+
+Mostrar estadísticas de evaluación:
+
+- Imágenes analizadas.
+- Candidatas propuestas.
+- Imágenes descartadas por el usuario.
+- Imágenes protegidas manualmente.
+- Errores de clasificación identificados.
+- Espacio potencialmente recuperable.
+- Tiempo de procesamiento.
+
+No presentar porcentajes de precisión inventados.
+
+Cuando exista una muestra revisada manualmente, calcular métricas
+reales sobre esa muestra, indicando su tamaño y limitaciones.
+
+La métrica prioritaria será minimizar las fotografías importantes
+clasificadas incorrectamente como candidatas a eliminar.
+
+## 17. Pruebas obligatorias
+
+Implementar pruebas unitarias, de integración y de interfaz para
+los componentes críticos.
+
+Contemplar los siguientes escenarios:
+
+- Fotografía familiar con texto de fondo.
+- Fotografía de una mascota.
+- Fotografía de paisaje sin personas.
+- Fotografía personal reenviada por WhatsApp.
+- Fotografía sin metadatos EXIF.
+- Captura de una conversación con avatar.
+- Captura que contiene fotografías personales.
+- Captura de un formulario.
+- Captura de una página web.
+- Documento de identidad.
+- Factura.
+- Justificante bancario.
+- Imagen con código QR.
+- Fotografía de un documento físico.
+- Duplicados exactos.
+- Imágenes similares con diferencias importantes.
+- Imagen protegida manualmente.
+- Archivo corrupto.
+- Archivo eliminado durante el análisis.
+- Archivo modificado antes de la eliminación.
+- Permisos denegados.
+- Acceso parcial a fotografías.
+- Cancelación de la eliminación.
+- Interrupción del análisis.
+- Reinicio de la aplicación.
+- Falta de memoria.
+- Galerías de gran tamaño.
+
+Verificar especialmente que ninguna protección pueda ser ignorada
+por operaciones de selección masiva.
+
+Utilizar datos de prueba independientes y evitar realizar pruebas
+destructivas sobre fotografías reales del usuario.
+
+## 18. Plan de desarrollo
+
+Desarrollar la aplicación por etapas funcionales.
+
+### Versión 1.0 — MVP operativo
+
+Implementar prioritariamente:
+
+- Proyecto Android compilable.
+- Permisos multimedia.
+- Exploración de carpetas.
+- Inventario de imágenes.
+- Reconocimiento OCR local.
+- Detección de rostros.
+- Clasificación básica de escenas.
+- Sistema de puntuación.
+- Protección de fotografías.
+- Detección de duplicados exactos.
+- Revisión mediante cuadrícula.
+- Selección múltiple.
+- Vista ampliada.
+- Protección manual.
+- Análisis incremental.
+- Papelera de Android.
+- Modo simulación.
+- Ajustes de sensibilidad.
+- Persistencia local.
+
+### Versión 1.1 — Agrupación inteligente
+
+- Agrupación de capturas por plantilla.
+- Búsqueda por imagen de referencia.
+- Detección de imágenes similares.
+- Clasificación avanzada de documentos.
+- Filtros adicionales.
+- Optimización del procesamiento.
+
+### Versión 1.2 — Personalización
+
+- Aprendizaje mediante decisiones del usuario.
+- Reglas personalizadas.
+- Palabras clave.
+- Estadísticas avanzadas.
+- Calibración del clasificador.
+
+Priorizar siempre disponer de una versión funcional, instalable
+y comprobable antes de incorporar características avanzadas.
+
+## 19. Entregables
+
+Entregar:
+
+1. Código fuente completo.
+2. Proyecto compatible con Android Studio.
+3. Archivos Gradle y Gradle Wrapper.
+4. APK debug instalable.
+5. APK release firmada cuando se disponga de una clave adecuada.
+6. Instrucciones de instalación.
+7. Instrucciones de compilación.
+8. README en español.
+9. Documentación de la arquitectura.
+10. Documentación del sistema de clasificación.
+11. Pruebas implementadas.
+12. Informe de pruebas realmente ejecutadas.
+13. Listado de limitaciones conocidas.
+14. Listado de funcionalidades pendientes.
+15. Instrucciones para actualizar la aplicación conservando
+    los datos y protecciones del usuario.
+
+No incluir claves privadas de firma ni contraseñas en el código
+fuente o repositorio.
+
+## 20. Instrucciones para el agente de programación
+
+Actúa como un desarrollador sénior especializado en Android,
+procesamiento de imágenes, visión artificial y diseño de interfaces.
+
+Antes de comenzar:
+
+- Comprueba el entorno de desarrollo disponible.
+- Comprueba la disponibilidad del SDK de Android.
+- Comprueba las herramientas de compilación.
+- Comprueba las dependencias necesarias.
+- Define una arquitectura sencilla y mantenible.
+- Identifica las limitaciones técnicas reales.
+
+Después, comienza directamente la implementación.
+
+No te limites a proporcionar una explicación teórica, pseudocódigo,
+un documento de arquitectura o una maqueta visual.
+
+Crea los archivos reales del proyecto.
+
+Trabaja de manera autónoma y resuelve las decisiones técnicas
+ordinarias sin solicitar confirmación innecesaria.
+
+Compila el proyecto, ejecuta las pruebas disponibles, detecta errores
+y corrígelos de manera iterativa.
+
+No sustituyas funcionalidades reales por datos simulados en la
+versión final.
+
+No declares implementada una funcionalidad que no exista.
+
+No declares superadas pruebas que no hayas ejecutado.
+
+Si el entorno impide generar la APK, entrega igualmente el proyecto
+completo e identifica exactamente qué requisito técnico falta para
+compilarlo.
+
+Si una funcionalidad avanzada compromete la estabilidad de la
+primera versión, mantenla separada y continúa con el MVP.
+
+El resultado principal debe ser una APK funcional que pueda
+instalarse directamente en un teléfono Android.
+
+## 21. Criterios de aceptación
+
+La aplicación se considerará funcional cuando permita:
+
+- Instalarse en un teléfono Android compatible.
+- Ejecutarse sin conexión a Internet.
+- Acceder a las imágenes autorizadas.
+- Analizar imágenes reales del dispositivo.
+- Reconocer texto localmente.
+- Detectar indicios de fotografías personales.
+- Clasificar imágenes de trabajo.
+- Explicar las clasificaciones.
+- Revisar cientos de miniaturas mediante una cuadrícula fluida.
+- Seleccionar y deseleccionar imágenes masivamente.
+- Proteger fotografías manualmente.
+- Detectar duplicados exactos.
+- Recuperar el estado de análisis después de cerrar la aplicación.
+- Analizar únicamente imágenes nuevas.
+- Enviar imágenes seleccionadas a la papelera con confirmación.
+- Mantener intactas las fotografías protegidas.
+- Funcionar sin servidores ni dependencias externas en ejecución.
+
+## 22. Principio fundamental del proyecto
+
+Es preferible conservar cien imágenes de trabajo innecesarias
+antes que proponer incorrectamente la eliminación de una fotografía
+personal importante.
+
+En caso de duda, conservar o solicitar revisión.
+
+La aplicación debe automatizar la identificación y clasificación
+de imágenes, manteniendo siempre la decisión final de eliminación
+bajo control del usuario.

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F766E"/>
+  <rect x="64" y="64" width="384" height="384" rx="76" fill="#115E59" fill-opacity="0.5"/>
+  <!-- Photo frame protected behind shield -->
+  <rect x="116" y="138" width="218" height="176" rx="26" fill="#F8FAFC"/>
+  <circle cx="174" cy="196" r="22" fill="#0F766E" fill-opacity="0.28"/>
+  <path d="M132 288L188 228L232 272L268 236L318 288V292C318 299.732 311.732 306 304 306H146C138.268 306 132 299.732 132 292V288Z" fill="#0F766E" fill-opacity="0.85"/>
+  <!-- Shield check overlay -->
+  <path d="M328 214L402 246V312C402 358.2 370.4 396.4 328 410C285.6 396.4 254 358.2 254 312V246L328 214Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M296 311L319 334L362 288" stroke="#0F766E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

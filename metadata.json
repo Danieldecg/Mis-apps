@@ -1,0 +1,6 @@
+{
+  "name": "Smart Gallery Cleaner",
+  "description": "Aplicación privada y local para identificar capturas, documentos e imágenes de trabajo, protegiendo siempre tus fotografías personales sin conexión a Internet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
