@@ -30,7 +30,8 @@ jobs:
           name: GalleryCleaner-beta
           path: GalleryCleaner-beta.apk
       - name: Comprobar firma
-        run: "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose GalleryCleaner-beta.apk
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose GalleryCleaner-beta.apk
   publish:
     needs: build
     runs-on: ubuntu-latest
