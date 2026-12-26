@@ -224,13 +224,13 @@ public final class MainActivity extends Activity {
         if(adapter==null)return;
         String f=Objects.toString(folder.getSelectedItem(),"Todas las carpetas");int filter=category.getSelectedItemPosition();
         shown.clear();int candidates=0,review=0,protectedCount=0;long bytes=0;
-        Set<String> visible=new HashSet<>();
+        Set<String> visible=new HashSet<>(), selectable=new HashSet<>();
         for(Photo p:all){
             int k=effective(p);if(k==Rules.CANDIDATE)candidates++;if(k==Rules.REVIEW)review++;if(k==Rules.PROTECTED)protectedCount++;
             boolean matches=filter==4||filter<0||(filter==0&&k==Rules.CANDIDATE)||(filter==1&&k==Rules.REVIEW)||(filter==2&&k==Rules.PROTECTED)||(filter==3&&k==Rules.PENDING);
-            if((f.equals("Todas las carpetas")||f.equals(p.folder))&&matches){shown.add(p);visible.add(p.key);if(selected.contains(p.key)&&!locked(p))bytes+=p.size;}
+            if((f.equals("Todas las carpetas")||f.equals(p.folder))&&matches){shown.add(p);visible.add(p.key);if(!locked(p)){selectable.add(p.key);if(selected.contains(p.key))bytes+=p.size;}}
         }
-        selected.retainAll(visible);selected.removeIf(key->{for(Photo p:shown)if(p.key.equals(key))return locked(p);return true;});
+        selected.retainAll(selectable);
         totals.setText(all.size()+" imágenes · "+candidates+" candidatas · "+review+" revisión · "+protectedCount+" protegidas\n"+selected.size()+" seleccionadas · "+android.text.format.Formatter.formatFileSize(this,bytes));
         adapter.notifyDataSetChanged();trash.setEnabled(!selected.isEmpty()&&!scanning&&!trashPending);selectAll.setEnabled(!scanning&&!trashPending);
     }
